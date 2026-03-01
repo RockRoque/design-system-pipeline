@@ -1,0 +1,40 @@
+name: Design Drift Detection
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Build Storybook
+        run: pnpm build-storybook
+      - name: Run drift detection
+        run: node scripts/drift-detection.js
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_PERSONAL_TOKEN }}
+          FIGMA_FILE_KEY: ${{ vars.FIGMA_FILE_KEY }}
+      - name: Create issue on drift
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Design drift detected',
+              body: 'Visual differences found between Figma design system and Storybook components. Run `pnpm drift-check` locally for details.',
+              labels: ['design-drift', 'automated']
+            });
