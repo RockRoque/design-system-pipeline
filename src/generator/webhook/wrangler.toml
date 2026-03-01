@@ -1,0 +1,9 @@
+name = "design-system-webhook"
+main = "worker.ts"
+compatibility_date = "2026-02-28"
+
+[vars]
+GITHUB_REPO = "OWNER/design-system-pipeline"
+
+# Set secrets via: wrangler secret put GITHUB_TOKEN
+# Set secrets via: wrangler secret put FIGMA_WEBHOOK_PASSCODE
