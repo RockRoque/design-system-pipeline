@@ -1,0 +1,29 @@
+{
+  "name": "design-system-pipeline",
+  "version": "1.0.0",
+  "description": "Extract UI components from any website, build 1:1 Figma design system + synced Storybook",
+  "type": "module",
+  "scripts": {
+    "extract": "tsx scripts/extract.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.20.0",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.58.2",
+    "pngjs": "^7.0.0"
+  }
+}

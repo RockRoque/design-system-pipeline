@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+*.tsbuildinfo
+.env
+.env.local
+output/
+screenshots/
+.chromatic/
+storybook-static/
